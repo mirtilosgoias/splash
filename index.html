@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mirtilos Goiás — Frutas frescas direto do pé</title>
+<meta name="description" content="Mirtilos frescos e saudáveis, cultivados em Goiás. Compre no varejo ou faça um pedido de atacado.">
+<meta name="theme-color" content="#142c49">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- Background video -->
+  <video class="bg-video" autoplay muted loop playsinline poster="assets/poster.jpg">
+    <source src="video/background.webm" type="video/webm">
+    <source src="video/background.mp4" type="video/mp4">
+  </video>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <!-- Hero content -->
+  <main class="hero">
+    <div class="logo-wrap">
+      <picture>
+        <source srcset="assets/logo.png" type="image/webp">
+        <img src="assets/logo.png" alt="Mirtilos Goiás" class="logo" width="900" height="857">
+      </picture>
+    </div>
+
+    <p class="tagline">Colhidos maduros. Entregues frescos.</p>
+
+    <div class="cta-group">
+      <a class="ribbon ribbon--gold"
+         href="https://wa.me/556196678895"
+         target="_blank" rel="noopener">
+        <span class="ribbon__eyebrow">Invista em saúde, peça já sua caixinha!</span>
+        <span class="ribbon__label">Vendas Varejo</span>
+      </a>
+
+      <button class="ribbon ribbon--navy" type="button" id="openWholesale">
+        <span class="ribbon__eyebrow">Comércio em geral</span>
+        <span class="ribbon__label">Vendas Atacado</span>
+      </button>
+    </div>
+
+    <div class="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+  </main>
+</div>
+
+<!-- Wholesale modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" id="closeWholesale" aria-label="Fechar formulário">✕</button>
+
+    <h2 id="modalTitle" class="modal__title">Pedido de Atacado</h2>
+    <p class="modal__subtitle">Conte um pouco sobre o seu negócio e retornaremos por telefone.</p>
+
+    <form id="wholesaleForm" class="form">
+      <label class="field">
+        <span>Nome da empresa</span>
+        <input type="text" name="Nome da empresa" required autocomplete="organization">
+      </label>
+
+      <label class="field">
+        <span>Responsável</span>
+        <input type="text" name="Responsável" required autocomplete="name">
+      </label>
+
+      <label class="field">
+        <span>Cidade – UF</span>
+        <input type="text" name="Cidade - UF" placeholder="Ex: Goiânia - GO" required>
+      </label>
+
+      <label class="field">
+        <span>Quantidade desejada (caixas de 125g)</span>
+        <select name="Quantidade desejada" id="quantitySelect" required>
+          <option value="" disabled selected>Selecione</option>
+          <option value="30 caixas">30 caixas</option>
+          <option value="60 caixas">60 caixas</option>
+          <option value="90 caixas">90 caixas</option>
+          <option value="120 caixas">120 caixas</option>
+          <option value="outra">Outra quantidade</option>
+        </select>
+      </label>
+
+      <label class="field field--other" id="otherQuantityField" hidden>
+        <span>Qual quantidade?</span>
+        <input type="text" name="Outra quantidade" placeholder="Ex: 200 caixas">
+      </label>
+
+      <label class="field">
+        <span>Telefone para contato</span>
+        <input type="tel" name="Telefone" placeholder="(62) 9xxxx-xxxx" required autocomplete="tel">
+      </label>
+
+      <label class="field">
+        <span>Como nos conheceu</span>
+        <select name="Como nos conheceu" required>
+          <option value="" disabled selected>Selecione</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Google">Google</option>
+          <option value="Indicação">Indicação</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </label>
+
+      <!-- FormSubmit configuration -->
+      <input type="hidden" name="_subject" value="Novo pedido de atacado — Mirtilos Goiás">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <button type="submit" class="submit-btn" id="submitBtn">Enviar pedido</button>
+
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
